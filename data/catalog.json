@@ -1,0 +1,372 @@
+{
+  "products": [
+    { "value": "Word", "name": "Word", "icon": "word" },
+    { "value": "Excel", "name": "Excel", "icon": "excel" },
+    { "value": "PowerPoint", "name": "PowerPoint", "icon": "powerpoint" },
+    { "value": "Outlook", "name": "Outlook", "icon": "outlook" },
+    { "value": "OneNote", "name": "OneNote", "icon": "onenote" },
+    { "value": "Access", "name": "Access", "icon": "access" },
+    { "value": "Publisher", "name": "Publisher", "icon": "publisher" },
+    { "value": "Groove", "name": "OneDrive", "icon": "onedrive" },
+    { "value": "Teams", "name": "Microsoft Teams", "icon": "teams" },
+    { "value": "Lync", "name": "Skype for Business", "icon": "lync" }
+  ],
+  "languages": [
+    { "value": "MatchOS", "name": "Match OS (Ikuti Bahasa Windows)", "default": true },
+    { "value": "en-us", "name": "English - United States (en-us)", "default": false },
+    { "value": "en-gb", "name": "English - United Kingdom (en-gb)", "default": false },
+    { "value": "id-id", "name": "Bahasa Indonesia (id-id)", "default": false },
+    { "value": "ms-my", "name": "Bahasa Melayu (ms-my)", "default": false },
+    { "value": "ar-sa", "name": "Arabic - Saudi Arabia (ar-sa)", "default": false },
+    { "value": "bg-bg", "name": "Bulgarian (bg-bg)", "default": false },
+    { "value": "zh-cn", "name": "Chinese - Simplified (zh-cn)", "default": false },
+    { "value": "zh-tw", "name": "Chinese - Traditional (zh-tw)", "default": false },
+    { "value": "hr-hr", "name": "Croatian (hr-hr)", "default": false },
+    { "value": "cs-cz", "name": "Czech (cs-cz)", "default": false },
+    { "value": "da-dk", "name": "Danish (da-dk)", "default": false },
+    { "value": "nl-nl", "name": "Dutch (nl-nl)", "default": false },
+    { "value": "et-ee", "name": "Estonian (et-ee)", "default": false },
+    { "value": "fi-fi", "name": "Finnish (fi-fi)", "default": false },
+    { "value": "fr-fr", "name": "French - France (fr-fr)", "default": false },
+    { "value": "fr-ca", "name": "French - Canada (fr-ca)", "default": false },
+    { "value": "de-de", "name": "German (de-de)", "default": false },
+    { "value": "el-gr", "name": "Greek (el-gr)", "default": false },
+    { "value": "he-il", "name": "Hebrew (he-il)", "default": false },
+    { "value": "hi-in", "name": "Hindi (hi-in)", "default": false },
+    { "value": "hu-hu", "name": "Hungarian (hu-hu)", "default": false },
+    { "value": "it-it", "name": "Italian (it-it)", "default": false },
+    { "value": "ja-jp", "name": "Japanese (ja-jp)", "default": false },
+    { "value": "kk-kz", "name": "Kazakh (kk-kz)", "default": false },
+    { "value": "ko-kr", "name": "Korean (ko-kr)", "default": false },
+    { "value": "lv-lv", "name": "Latvian (lv-lv)", "default": false },
+    { "value": "lt-lt", "name": "Lithuanian (lt-lt)", "default": false },
+    { "value": "nb-no", "name": "Norwegian Bokmål (nb-no)", "default": false },
+    { "value": "pl-pl", "name": "Polish (pl-pl)", "default": false },
+    { "value": "pt-br", "name": "Portuguese - Brazil (pt-br)", "default": false },
+    { "value": "pt-pt", "name": "Portuguese - Portugal (pt-pt)", "default": false },
+    { "value": "ro-ro", "name": "Romanian (ro-ro)", "default": false },
+    { "value": "ru-ru", "name": "Russian (ru-ru)", "default": false },
+    { "value": "sr-latn-rs", "name": "Serbian - Latin (sr-latn-rs)", "default": false },
+    { "value": "sk-sk", "name": "Slovak (sk-sk)", "default": false },
+    { "value": "sl-si", "name": "Slovenian (sl-si)", "default": false },
+    { "value": "es-es", "name": "Spanish - Spain (es-es)", "default": false },
+    { "value": "es-mx", "name": "Spanish - Mexico (es-mx)", "default": false },
+    { "value": "sv-se", "name": "Swedish (sv-se)", "default": false },
+    { "value": "th-th", "name": "Thai (th-th)", "default": false },
+    { "value": "tr-tr", "name": "Turkish (tr-tr)", "default": false },
+    { "value": "uk-ua", "name": "Ukrainian (uk-ua)", "default": false },
+    { "value": "vi-vn", "name": "Vietnamese (vi-vn)", "default": false }
+  ],
+  "architectures": [
+    { "value": "64", "name": "64-bit (x64)", "default": true },
+    { "value": "32", "name": "32-bit (x86)", "default": false }
+  ],
+  "versions": [
+    {
+      "value": "O365ProPlusRetail",
+      "name": "Microsoft 365 Apps for Enterprise",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove", "Teams"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false },
+        { "value": "MonthlyEnterprise", "name": "Monthly Enterprise Channel", "default": false },
+        { "value": "SemiAnnual", "name": "Semi-Annual Enterprise Channel", "default": false },
+        { "value": "SemiAnnualPreview", "name": "Semi-Annual Enterprise Channel (Preview)", "default": false },
+        { "value": "BetaChannel", "name": "Beta Channel (Insider)", "default": false }
+      ]
+    },
+    {
+      "value": "O365BusinessRetail",
+      "name": "Microsoft 365 Apps for Business",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove", "Teams"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false },
+        { "value": "MonthlyEnterprise", "name": "Monthly Enterprise Channel", "default": false },
+        { "value": "SemiAnnual", "name": "Semi-Annual Enterprise Channel", "default": false },
+        { "value": "SemiAnnualPreview", "name": "Semi-Annual Enterprise Channel (Preview)", "default": false },
+        { "value": "BetaChannel", "name": "Beta Channel (Insider)", "default": false }
+      ]
+    },
+    {
+      "value": "O365HomePremRetail",
+      "name": "Microsoft 365 Personal / Family",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove", "Teams"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false },
+        { "value": "BetaChannel", "name": "Beta Channel (Insider)", "default": false }
+      ]
+    },
+    {
+      "value": "O365EduCloudRetail",
+      "name": "Microsoft 365 Apps for Education",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove", "Teams"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel", "default": true },
+        { "value": "MonthlyEnterprise", "name": "Monthly Enterprise Channel", "default": false },
+        { "value": "SemiAnnual", "name": "Semi-Annual Enterprise Channel", "default": false }
+      ]
+    },
+    {
+      "value": "ProPlus2024Volume",
+      "name": "Office LTSC Professional Plus 2024 (Volume)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Groove"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "PerpetualVL2024", "name": "Office LTSC 2024 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "Standard2024Volume",
+      "name": "Office LTSC Standard 2024 (Volume)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Groove"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "PerpetualVL2024", "name": "Office LTSC 2024 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "HomeBusiness2024Retail",
+      "name": "Office Home & Business 2024 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "Home2024Retail",
+      "name": "Office Home 2024 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "OneNote", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "ProjectPro2024Volume",
+      "name": "Project Professional 2024 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2024", "name": "Office LTSC 2024 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "ProjectStd2024Volume",
+      "name": "Project Standard 2024 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2024", "name": "Office LTSC 2024 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "VisioPro2024Volume",
+      "name": "Visio Professional 2024 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2024", "name": "Office LTSC 2024 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "VisioStd2024Volume",
+      "name": "Visio Standard 2024 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2024", "name": "Office LTSC 2024 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "ProPlus2021Volume",
+      "name": "Office LTSC Professional Plus 2021 (Volume)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "PerpetualVL2021", "name": "Office LTSC 2021 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "Standard2021Volume",
+      "name": "Office LTSC Standard 2021 (Volume)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Publisher", "Groove"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "PerpetualVL2021", "name": "Office LTSC 2021 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "ProPlus2021Retail",
+      "name": "Office Professional Plus 2021 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "Professional2021Retail",
+      "name": "Office Professional 2021 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "HomeBusiness2021Retail",
+      "name": "Office Home & Business 2021 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "HomeStudent2021Retail",
+      "name": "Office Home & Student 2021 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "OneNote", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "Personal2021Retail",
+      "name": "Office Personal 2021 (Retail)",
+      "apps": ["Word", "Excel", "Outlook", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "ProjectPro2021Volume",
+      "name": "Project Professional 2021 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2021", "name": "Office LTSC 2021 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "ProjectStd2021Volume",
+      "name": "Project Standard 2021 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2021", "name": "Office LTSC 2021 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "VisioPro2021Volume",
+      "name": "Visio Professional 2021 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2021", "name": "Office LTSC 2021 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "VisioStd2021Volume",
+      "name": "Visio Standard 2021 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2021", "name": "Office LTSC 2021 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "ProPlus2019Volume",
+      "name": "Office Professional Plus 2019 (Volume)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "PerpetualVL2019", "name": "Office 2019 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "Standard2019Volume",
+      "name": "Office Standard 2019 (Volume)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Publisher", "Groove"],
+      "optionalApps": ["Lync"],
+      "channels": [
+        { "value": "PerpetualVL2019", "name": "Office 2019 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "ProPlus2019Retail",
+      "name": "Office Professional Plus 2019 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "Professional2019Retail",
+      "name": "Office Professional 2019 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Access", "Publisher", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "HomeBusiness2019Retail",
+      "name": "Office Home & Business 2019 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "Outlook", "OneNote", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "HomeStudent2019Retail",
+      "name": "Office Home & Student 2019 (Retail)",
+      "apps": ["Word", "Excel", "PowerPoint", "OneNote", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "Personal2019Retail",
+      "name": "Office Personal 2019 (Retail)",
+      "apps": ["Word", "Excel", "Outlook", "Groove"],
+      "channels": [
+        { "value": "Current", "name": "Current Channel (Retail)", "default": true },
+        { "value": "CurrentPreview", "name": "Current Channel (Preview)", "default": false }
+      ]
+    },
+    {
+      "value": "ProjectPro2019Volume",
+      "name": "Project Professional 2019 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2019", "name": "Office 2019 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "ProjectStd2019Volume",
+      "name": "Project Standard 2019 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2019", "name": "Office 2019 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "VisioPro2019Volume",
+      "name": "Visio Professional 2019 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2019", "name": "Office 2019 Perpetual Enterprise", "default": true }
+      ]
+    },
+    {
+      "value": "VisioStd2019Volume",
+      "name": "Visio Standard 2019 (Volume)",
+      "apps": ["Groove"],
+      "channels": [
+        { "value": "PerpetualVL2019", "name": "Office 2019 Perpetual Enterprise", "default": true }
+      ]
+    }
+  ]
+}

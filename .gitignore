@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+*.qmlproject.qtds
+.qmlls.ini
+*.user
+.qtcreator/
+.vscode/
+.idea/
+.env
+.DS_Store
