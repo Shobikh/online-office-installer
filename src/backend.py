@@ -7,9 +7,14 @@ from PySide6.QtCore import (
     QObject,
     Property,
     Qt,
+    QUrl,
     Signal,
     Slot,
 )
+
+from xml_builder import build_configuration
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 class ProductModel(QAbstractListModel):
@@ -93,7 +98,12 @@ class LanguageModel(QAbstractListModel):
     def __init__(self, languages, parent=None):
         super().__init__(parent)
         self._items = [
-            {"value": l["value"], "name": l["name"], "selected": l.get("default", False)}
+            {
+                "value": l["value"],
+                "name": l["name"],
+                "default": l.get("default", False),
+                "selected": l.get("default", False),
+            }
             for l in languages
         ]
 
@@ -119,13 +129,22 @@ class LanguageModel(QAbstractListModel):
     def selectedValues(self):
         return [i["value"] for i in self._items if i["selected"]]
 
+    def resetDefaults(self):
+        for item in self._items:
+            item["selected"] = item["default"]
+        if self._items:
+            self.dataChanged.emit(
+                self.index(0), self.index(len(self._items) - 1), [self.SelectedRole]
+            )
+
 
 class Backend(QObject):
     channelsChanged = Signal()
-
+    exported = Signal(str)
+    errorOccurred = Signal(str)
     def __init__(self, parent=None):
         super().__init__(parent)
-        path = Path(__file__).parent.parent / "data" / "catalog.json"
+        path = ROOT / "data" / "catalog.json"
         self._catalog = json.loads(path.read_text(encoding="utf-8"))
 
         self._products = ProductModel(self._catalog["products"], self)
@@ -133,7 +152,6 @@ class Backend(QObject):
 
         self._version_index = 0
         self.applyVersion(0)
-
     @staticmethod
     def _pairs(items):
         return [{"name": i["name"], "value": i["value"]} for i in items]
@@ -164,3 +182,44 @@ class Backend(QObject):
         v = self._catalog["versions"][index]
         self._products.applyVersion(v["apps"], v.get("optionalApps", []))
         self.channelsChanged.emit()
+
+    @staticmethod
+    def _default_index(items):
+        for i, item in enumerate(items):
+            if item.get("default"):
+                return i
+        return 0
+
+    @Property(int, constant=True)
+    def defaultArchitectureIndex(self):
+        return self._default_index(self._catalog["architectures"])
+
+    @Property(int, notify=channelsChanged)
+    def defaultChannelIndex(self):
+        return self._default_index(self._catalog["versions"][self._version_index]["channels"])
+
+    @Slot()
+    def resetDefaults(self):
+        self._languages.resetDefaults()
+        self.applyVersion(0)
+
+    @Slot(QUrl, str, str, str)
+    def exportConfig(self, target, version, architecture, channel):
+        try:
+            xml = build_configuration(
+                version,
+                architecture,
+                channel,
+                self._products.excludedApps(),
+                self._languages.selectedValues(),
+            )
+            path = Path(target.toLocalFile())
+            if path.suffix.lower() != ".xml":
+                path = path.with_suffix(".xml")
+            path.write_text(xml, encoding="utf-8")
+        except ValueError as e:
+            self.errorOccurred.emit(str(e))
+        except OSError as e:
+            self.errorOccurred.emit(f"Gagal menyimpan file: {e}")
+        else:
+            self.exported.emit(str(path))

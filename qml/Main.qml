@@ -1,19 +1,44 @@
 import QtQuick
-import 'views'
+import QtQuick.Dialogs
 
 Window {
     width: 1440
     height: 956
 
-    // minimumHeight: 956
-    // maximumHeight: 956
-    // minimumWidth: 1440
-    // maximumWidth: 1440
-
     visible: true
     title: "Online Office Installer"
 
+    FileDialog {
+        id: exportDialog
+        title: qsTr("Export Configuration")
+        fileMode: FileDialog.SaveFile
+        nameFilters: ["XML (*.xml)"]
+        defaultSuffix: "xml"
+        onAccepted: backend.exportConfig(
+            selectedFile,
+            mainView.installerForm.versionComboBox.currentValue,
+            mainView.installerForm.architectureComboBox.currentValue,
+            mainView.installerForm.installationComboBox.currentValue)
+    }
+
+    MessageDialog { id: messageDialog; buttons: MessageDialog.Ok }
+
+    Connections {
+        target: backend
+        function onExported(path) {
+            messageDialog.title = qsTr("Berhasil")
+            messageDialog.text = qsTr("Konfigurasi disimpan di:\n%1").arg(path)
+            messageDialog.open()
+        }
+        function onErrorOccurred(message) {
+            messageDialog.title = qsTr("Gagal")
+            messageDialog.text = message
+            messageDialog.open()
+        }
+    }
+
     MainWindow {
+        id: mainView
         anchors.fill: parent
 
         installerForm.productModel: backend.productModel
@@ -24,11 +49,14 @@ Window {
 
         installerForm.versionComboBox.onActivated: {
             backend.applyVersion(installerForm.versionComboBox.currentIndex)
-            installerForm.installationComboBox.currentIndex = 0
+            installerForm.installationComboBox.currentIndex = backend.defaultChannelIndex
+        }
+        installerForm.exportButton.onClicked: exportDialog.open()
+        installerForm.resetButton.onClicked: {
+            backend.resetDefaults()
+            installerForm.versionComboBox.currentIndex = 0
+            installerForm.architectureComboBox.currentIndex = backend.defaultArchitectureIndex
+            installerForm.installationComboBox.currentIndex = backend.defaultChannelIndex
         }
     }
-
-    // OfficeInstallerForm {
-    //     anchors.fill: parent
-    // }
 }

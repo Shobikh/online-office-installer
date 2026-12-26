@@ -5,12 +5,13 @@ import QtQuick.Layouts
 CheckBox {
     id: langCheck
 
+    required property var model
     required property string name
     required property bool selected
 
     text: name
     checked: selected
-    onToggled: selected = checked
+    onToggled: model.selected = checked
     Layout.fillWidth: true
 
     indicator: Rectangle {

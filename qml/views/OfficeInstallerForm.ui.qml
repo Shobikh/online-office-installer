@@ -14,13 +14,16 @@ Rectangle {
     property alias versionComboBox: versionComboBox
     property alias architectureComboBox: architectureComboBox
     property alias installationComboBox: installationComboBox
+    property alias resetButton: resetButton
+    property alias installButton: installButton
+    property alias exportButton: exportButton
+
 
     width: 1198
     height: 956
     color: "#f5f6f8"
 
     ColumnLayout {
-        id: columnLayout
         anchors.fill: parent
         anchors.leftMargin: 36
         anchors.rightMargin: 36
@@ -29,7 +32,6 @@ Rectangle {
         spacing: 24
 
         RowLayout {
-            id: rowLayout
             spacing: 12
             Layout.preferredHeight: 64
             Layout.fillWidth: true
@@ -37,12 +39,10 @@ Rectangle {
             Layout.fillHeight: false
 
             ColumnLayout {
-                id: columnLayout1
                 spacing: 4
                 Layout.fillWidth: true
 
                 Text {
-                    id: text1
                     text: ("Office Installer")
                     font.pixelSize: 28
                     font.weight: Font.DemiBold
@@ -50,7 +50,6 @@ Rectangle {
                 }
 
                 Text {
-                    id: text2
                     text: "Build and Install Your Own Setup"
                     font.pixelSize: 13
                 }
@@ -70,7 +69,6 @@ Rectangle {
         }
 
         RowLayout {
-            id: rowLayout1
             visible: true
             spacing: 20
             Layout.preferredHeight: 619
@@ -78,14 +76,12 @@ Rectangle {
             Layout.fillWidth: true
 
             ColumnLayout {
-                id: columnLayout2
                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                 spacing: 16
                 Layout.fillWidth: true
                 Layout.fillHeight: false
 
                 Rectangle {
-                    id: rectangle2
                     color: "#ffffff"
                     radius: 12
                     Layout.preferredHeight: 232
@@ -93,7 +89,6 @@ Rectangle {
                     Layout.fillHeight: false
 
                     ColumnLayout {
-                        id: columnLayout3
                         anchors.fill: parent
                         anchors.leftMargin: 22
                         anchors.rightMargin: 22
@@ -102,7 +97,6 @@ Rectangle {
                         spacing: 16
 
                         Text {
-                            id: text5
                             text: ("Deployment Settings")
                             font.pixelSize: 15
                             font.weight: Font.DemiBold
@@ -111,19 +105,16 @@ Rectangle {
                         }
 
                         ColumnLayout {
-                            id: columnLayout5
                             Layout.preferredHeight: 66
                             spacing: 7
 
                             Text {
-                                id: text4
                                 text: ("Office Version")
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
                             }
 
                             Rectangle {
-                                id: rectangle20
                                 color: "#ffffff"
                                 radius: 6
                                 border.color: "#d7dce3"
@@ -146,25 +137,21 @@ Rectangle {
                         }
 
                         RowLayout {
-                            id: rowLayout2
                             spacing: 12
                             Layout.preferredHeight: 66
 
                             ColumnLayout {
-                                id: columnLayout6
                                 Layout.fillWidth: false
                                 Layout.preferredWidth: 300
                                 Layout.preferredHeight: 66
 
                                 Text {
-                                    id: text6
                                     text: ("Architecture")
                                     font.pixelSize: 12
                                     font.weight: Font.Medium
                                 }
 
                                 Rectangle {
-                                    id: rectangle21
                                     color: "#ffffff"
                                     radius: 6
                                     border.color: "#d7dce3"
@@ -185,20 +172,17 @@ Rectangle {
                             }
 
                             ColumnLayout {
-                                id: columnLayout7
                                 Layout.fillHeight: false
                                 Layout.preferredHeight: 66
                                 Layout.fillWidth: true
 
                                 Text {
-                                    id: text7
                                     text: ("Installation Channel")
                                     font.pixelSize: 12
                                     font.weight: Font.Medium
                                 }
 
                                 Rectangle {
-                                    id: rectangle22
                                     color: "#ffffff"
                                     radius: 6
                                     border.color: "#d7dce3"
@@ -222,7 +206,6 @@ Rectangle {
                 }
 
                 Rectangle {
-                    id: rectangle3
                     color: "#ffffff"
                     radius: 12
                     Layout.alignment: Qt.AlignLeft | Qt.AlignTop
@@ -231,7 +214,6 @@ Rectangle {
                     Layout.fillHeight: false
 
                     ColumnLayout {
-                        id: columnLayout4
                         anchors.fill: parent
                         anchors.leftMargin: 22
                         anchors.rightMargin: 22
@@ -240,7 +222,6 @@ Rectangle {
                         spacing: 14
 
                         Text {
-                            id: text3
                             text: ("Office Products")
                             font.pixelSize: 15
                             Layout.fillWidth: true
@@ -267,7 +248,6 @@ Rectangle {
             }
 
             Rectangle {
-                id: rectangle1
                 color: "#ffffff"
                 radius: 12
                 Layout.preferredWidth: 250
@@ -276,7 +256,6 @@ Rectangle {
                 Layout.fillHeight: true
 
                 ColumnLayout {
-                    id: columnLayout8
                     anchors.fill: parent
                     anchors.leftMargin: 12
                     anchors.rightMargin: 12
@@ -285,7 +264,6 @@ Rectangle {
                     spacing: 16
 
                     Text {
-                        id: text22
                         text: ("Languages")
                         font.pixelSize: 15
                         font.weight: Font.DemiBold
@@ -308,7 +286,6 @@ Rectangle {
         }
 
         Row {
-            id: row
             spacing: 5
             Layout.fillWidth: true
             Layout.fillHeight: true

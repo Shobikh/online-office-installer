@@ -5,6 +5,7 @@ import QtQuick.Layouts
 Rectangle {
     id: delegateRoot
     
+    required property var model
     required property string name
     required property string icon
     required property bool selected
@@ -38,7 +39,7 @@ Rectangle {
             id: productSwitch
             enabled: delegateRoot.available
             checked: delegateRoot.selected
-            onToggled: delegateRoot.selected = checked
+            onToggled: delegateRoot.model.selected = checked
             display: AbstractButton.IconOnly        
             Layout.preferredHeight: 18
             Layout.preferredWidth: 30
