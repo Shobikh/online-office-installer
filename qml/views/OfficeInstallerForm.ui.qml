@@ -121,15 +121,13 @@ Rectangle {
                                 Layout.fillHeight: true
                                 Layout.fillWidth: true
 
-                                ComboBox {
+                                StyledComboBox {
                                     id: versionComboBox
                                     model: root.versionModel
                                     textRole: "name"
                                     valueRole: "value"
                                     visible: true
                                     anchors.fill: parent
-                                    anchors.leftMargin: 12
-                                    anchors.rightMargin: 14
                                     hoverEnabled: true
                                     flat: true
                                 }
@@ -158,14 +156,12 @@ Rectangle {
                                     Layout.fillHeight: true
                                     Layout.fillWidth: true
 
-                                    ComboBox {
+                                    StyledComboBox {
                                         id: architectureComboBox
                                         model: root.architectureModel
                                         textRole: "name"
                                         valueRole: "value"
                                         anchors.fill: parent
-                                        anchors.leftMargin: 12
-                                        anchors.rightMargin: 14
                                         flat: true
                                     }
                                 }
@@ -189,14 +185,12 @@ Rectangle {
                                     Layout.fillHeight: true
                                     Layout.fillWidth: true
 
-                                    ComboBox {
+                                    StyledComboBox {
                                         id: installationComboBox
                                         model: root.channelModel
                                         textRole: "name"
                                         valueRole: "value"
                                         anchors.fill: parent
-                                        anchors.leftMargin: 12
-                                        anchors.rightMargin: 14
                                         flat: true
                                     }
                                 }
