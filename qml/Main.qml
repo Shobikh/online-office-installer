@@ -41,6 +41,9 @@ Window {
         id: mainView
         anchors.fill: parent
 
+        sidebar.pcName: backend.pcName
+        sidebar.osName: backend.osName
+
         installerForm.productModel: backend.productModel
         installerForm.languageModel: backend.languageModel
         installerForm.versionModel: backend.versions

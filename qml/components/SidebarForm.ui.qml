@@ -6,6 +6,8 @@ Rectangle {
     id: root
 
     property alias officeInstallButton: officeInstallButton
+    property string pcName: "PC NAME"
+    property string osName: "OS VERSION"
 
     width: 242
     height: 956
@@ -149,7 +151,7 @@ Rectangle {
                     }
 
                     Text {
-                        text: ("DESKTOP-1A2B")
+                        text: root.pcName
                         font.pixelSize: 12
                         Layout.fillHeight: false
                         Layout.fillWidth: false
@@ -157,7 +159,7 @@ Rectangle {
                 }
 
                 Text {
-                    text: ("Windows 11 Pro x64")
+                    text: root.osName
                     font.pixelSize: 12
                 }
             }
