@@ -4,6 +4,7 @@ import 'components'
 import 'views'
 
 Rectangle {
+    property alias sidebar: sidebar
     property alias installerForm: installerForm
 
     width: 1440

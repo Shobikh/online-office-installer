@@ -1,4 +1,5 @@
 import json
+import sysinfo
 from pathlib import Path
 
 from PySide6.QtCore import (
@@ -223,3 +224,11 @@ class Backend(QObject):
             self.errorOccurred.emit(f"Gagal menyimpan file: {e}")
         else:
             self.exported.emit(str(path))
+
+    @Property(str, constant=True)
+    def pcName(self):
+        return sysinfo.pc_name()
+
+    @Property(str, constant=True)
+    def osName(self):
+        return sysinfo.os_name()
