@@ -1,7 +1,9 @@
 import json
-import sysinfo
+import os
+import sys
+import tempfile
+import threading
 from pathlib import Path
-from paths import resource_root
 
 from PySide6.QtCore import (
     QAbstractListModel,
@@ -14,7 +16,11 @@ from PySide6.QtCore import (
     Slot,
 )
 
+import odt
+import sysinfo
+from paths import resource_root
 from xml_builder import build_configuration
+
 
 class ProductModel(QAbstractListModel):
 
@@ -141,6 +147,10 @@ class Backend(QObject):
     channelsChanged = Signal()
     exported = Signal(str)
     errorOccurred = Signal(str)
+    installLog = Signal(str)
+    installFinished = Signal(bool, str)
+    installingChanged = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         path = resource_root() / "data" / "catalog.json"
@@ -150,7 +160,10 @@ class Backend(QObject):
         self._languages = LanguageModel(self._catalog["languages"], self)
 
         self._version_index = 0
+        self._installing = False
+        self._thread = None
         self.applyVersion(0)
+
     @staticmethod
     def _pairs(items):
         return [{"name": i["name"], "value": i["value"]} for i in items]
@@ -230,3 +243,56 @@ class Backend(QObject):
     @Property(str, constant=True)
     def osName(self):
         return sysinfo.os_name()
+
+    @Property(bool, notify=installingChanged)
+    def isInstalling(self):
+        return self._installing
+
+    def _set_installing(self, value):
+        self._installing = value
+        self.installingChanged.emit()
+
+    @Slot(str, str, str)
+    def startInstall(self, version, architecture, channel):
+        if self._installing:
+            return
+        dry_run = os.environ.get("OOIT_DRY_RUN") == "1"
+        if not dry_run:
+            if sys.platform != "win32":
+                self.errorOccurred.emit("Instalasi hanya tersedia di Windows.")
+                return
+            if not sysinfo.is_admin():
+                self.errorOccurred.emit("Jalankan aplikasi sebagai administrator untuk memasang Office.")
+                return
+
+        workdir = Path(tempfile.mkdtemp(prefix="ooit-"))
+        try:
+            xml = build_configuration(
+                version,
+                architecture,
+                channel,
+                self._products.excludedApps(),
+                self._languages.selectedValues(),
+                log_dir=workdir / "logs",
+            )
+        except ValueError as e:
+            self.errorOccurred.emit(str(e))
+            return
+
+        self._set_installing(True)
+        self._thread = threading.Thread(
+            target=self._install_worker, args=(xml, workdir, dry_run), daemon=True
+        )
+        self._thread.start()
+
+    def _install_worker(self, xml, workdir, dry_run):
+        try:
+            odt.install(xml, workdir, self.installLog.emit, dry_run=dry_run)
+        except odt.OdtError as e:
+            result = (False, str(e))
+        except Exception as e:
+            result = (False, f"Kesalahan tak terduga: {e}")
+        else:
+            result = (True, "Simulasi selesai (dry-run)." if dry_run else "Proses instalasi selesai.")
+        self._set_installing(False)
+        self.installFinished.emit(*result)
