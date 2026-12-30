@@ -35,6 +35,12 @@ Window {
             messageDialog.text = message
             messageDialog.open()
         }
+        function onInstallLog(line) { console.log(line) }
+        function onInstallFinished(ok, message) {
+            messageDialog.title = ok ? ("Selesai") : ("Gagal")
+            messageDialog.text = message
+            messageDialog.open()
+        }
     }
 
     MainWindow {
@@ -61,5 +67,12 @@ Window {
             installerForm.architectureComboBox.currentIndex = backend.defaultArchitectureIndex
             installerForm.installationComboBox.currentIndex = backend.defaultChannelIndex
         }
+
+        installerForm.installButton.enabled: !backend.isInstalling
+        installerForm.installButton.onClicked: backend.startInstall(
+            installerForm.versionComboBox.currentValue,
+            installerForm.architectureComboBox.currentValue,
+            installerForm.installationComboBox.currentValue
+        )
     }
 }
