@@ -1,6 +1,7 @@
 import json
 import sysinfo
 from pathlib import Path
+from paths import resource_root
 
 from PySide6.QtCore import (
     QAbstractListModel,
@@ -14,9 +15,6 @@ from PySide6.QtCore import (
 )
 
 from xml_builder import build_configuration
-
-ROOT = Path(__file__).resolve().parent.parent
-
 
 class ProductModel(QAbstractListModel):
 
@@ -145,7 +143,7 @@ class Backend(QObject):
     errorOccurred = Signal(str)
     def __init__(self, parent=None):
         super().__init__(parent)
-        path = ROOT / "data" / "catalog.json"
+        path = resource_root() / "data" / "catalog.json"
         self._catalog = json.loads(path.read_text(encoding="utf-8"))
 
         self._products = ProductModel(self._catalog["products"], self)
