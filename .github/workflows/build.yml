@@ -1,0 +1,66 @@
+name: Build
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --group build
+      - run: uv run pytest
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - exe: OfficeOnlineInstaller
+            windowed: "--windowed"
+          - exe: OfficeOnlineInstaller-console
+            windowed: ""
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --group build
+
+      - name: Build .exe
+        run: >
+          uv run pyinstaller --noconfirm --onefile ${{ matrix.windowed }} --uac-admin
+          --name ${{ matrix.exe }}
+          --paths src
+          --add-data "qml;qml" --add-data "data;data" --add-data "resources;resources"
+          src/main.py
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash "dist/${{ matrix.exe }}.exe" -Algorithm SHA256).Hash.ToLower()
+          "$h  ${{ matrix.exe }}.exe" | Out-File dist/SHA256SUMS.txt -Encoding ascii
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ matrix.exe }}
+          path: |
+            dist/${{ matrix.exe }}.exe
+            dist/SHA256SUMS.txt
+
+      - name: Terbitkan Release (hanya tag, hanya versi rilis)
+        if: startsWith(github.ref, 'refs/tags/v') && matrix.exe == 'OfficeOnlineInstaller'
+        uses: softprops/action-gh-release@v3.0.0
+        with:
+          files: |
+            dist/OfficeOnlineInstaller.exe
+            dist/SHA256SUMS.txt
