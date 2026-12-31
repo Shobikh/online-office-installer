@@ -64,6 +64,19 @@ Rectangle {
                     implicitWidth: 133
                     radius: 8
                     color: resetButton.down ? "#E4E7EC" : "#FFFFFF"
+                    opacity: resetButton.hovered ? "0.4" : "1.25"
+                }
+
+                contentItem: Text {
+                    text: resetButton.text
+                    color: "black"
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    font.weight: Font.Medium
+                }
+
+                HoverHandler {
+                    cursorShape: Qt.PointingHandCursor
                 }
             }
         }
@@ -295,6 +308,10 @@ Rectangle {
                     color: installButton.down ? "#D94D25" : "#D94D25"
                     opacity: installButton.hovered ? "0.9" : "1.25"
                 }
+
+                HoverHandler {
+                    cursorShape: Qt.PointingHandCursor
+                }
             }
 
             Button {
@@ -307,6 +324,7 @@ Rectangle {
                     implicitWidth: 240
                     radius: 8
                     color: exportButton.down ? "#E4E7EC" : "#FFFFFF"
+                    opacity: exportButton.hovered ? "0.4" : "1.25"
                 }
 
                 contentItem: Text {
@@ -315,6 +333,10 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     font.weight: Font.Medium
+                }
+
+                HoverHandler {
+                    cursorShape: Qt.PointingHandCursor
                 }
             }
         }

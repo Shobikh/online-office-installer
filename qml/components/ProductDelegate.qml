@@ -56,6 +56,10 @@ Rectangle {
                     radius: 10
                     anchors.verticalCenter: parent.verticalCenter
                 }
+            }
+
+            HoverHandler {
+                cursorShape: Qt.PointingHandCursor
             }                
         }
     }

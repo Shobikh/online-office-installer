@@ -36,4 +36,8 @@ CheckBox {
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
+
+    HoverHandler {
+        cursorShape:Qt.PointingHandCursor
+    }
 }
