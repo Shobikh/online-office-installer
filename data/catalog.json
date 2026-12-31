@@ -12,8 +12,7 @@
     { "value": "Lync", "name": "Skype for Business", "icon": "lync" }
   ],
   "languages": [
-    { "value": "MatchOS", "name": "Match OS (Ikuti Bahasa Windows)", "default": true },
-    { "value": "en-us", "name": "English - United States (en-us)", "default": false },
+    { "value": "en-us", "name": "English - United States (en-us)", "default": true },
     { "value": "en-gb", "name": "English - United Kingdom (en-gb)", "default": false },
     { "value": "id-id", "name": "Bahasa Indonesia (id-id)", "default": false },
     { "value": "ms-my", "name": "Bahasa Melayu (ms-my)", "default": false },

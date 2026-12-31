@@ -95,4 +95,8 @@ ComboBox {
             border.color: control.borderColor
         }
     }
+
+    HoverHandler {
+        cursorShape: Qt.PointingHandCursor
+    }
 }

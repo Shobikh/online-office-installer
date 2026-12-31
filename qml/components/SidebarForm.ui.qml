@@ -186,11 +186,20 @@ Rectangle {
                 }
 
                 Text {
+                    id: helpDocText
                     text: ("Help & Documentation")
                     font.pixelSize: 12
                     font.weight: Font.Normal
                     Layout.fillWidth: true
                     Layout.fillHeight: false
+                    color: ma.containsMouse ? "blue" : "black"
+
+                    MouseArea {
+                        id: ma
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                    }
                 }
             }
         }
@@ -202,7 +211,7 @@ Rectangle {
             Layout.fillHeight: false
 
             Text {
-                text: ("Version 1.0.0")
+                text: ("Version 0.1.0")
                 font.pixelSize: 12
             }
         }
