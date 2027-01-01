@@ -4,6 +4,7 @@ import sys
 import tempfile
 import threading
 from pathlib import Path
+import markdown
 
 from PySide6.QtCore import (
     QAbstractListModel,
@@ -296,3 +297,34 @@ class Backend(QObject):
             result = (True, "Simulasi selesai (dry-run)." if dry_run else "Proses instalasi selesai.")
         self._set_installing(False)
         self.installFinished.emit(*result)
+
+    @Slot(str, result=str)
+    def readDoc(self, name):
+        allowed = {"about": "resources/docs/about.md",
+        "how-to-use": "resources/docs/how-to-use.md",
+        "credits": "resources/docs/credits.md",
+        "license": "THIRD_PARTY_LICENSES.txt"}
+
+        if allowed[name] == allowed["license"]:
+            try:
+                return (resource_root() / allowed[name]).read_text(encoding="utf-8")
+            except (KeyError, OSError):
+                return "THIRD_PARTY_LICENSES.txt not found"
+        else:
+            try:
+                raw_md = resource_root() / allowed[name]
+                html_body = markdown.markdown(
+                    raw_md.read_text(encoding="utf-8"),
+                    extensions=["nl2br", "fenced_code", "tables"]
+                )
+                return f"""
+                <style>
+                    p {{ margin-top: 0px; margin-bottom: 10px; }}
+                    h1, h2, h3 {{ margin-top: 16px; margin-bottom: 6px; }}
+                    ul, ol {{ margin-top: 4px; margin-bottom: 10px; }}
+                    li {{ margin-bottom: 4px; }}
+                </style>
+                {html_body}
+                """
+            except (KeyError, OSError):
+                return f"(File {name} not found)"
