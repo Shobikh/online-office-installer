@@ -6,6 +6,7 @@ Rectangle {
     id: root
 
     property alias officeInstallButton: officeInstallButton
+    property alias helpDocMouseArea: helpDocMouseArea
     property string pcName: "PC NAME"
     property string osName: "OS VERSION"
 
@@ -192,10 +193,10 @@ Rectangle {
                     font.weight: Font.Normal
                     Layout.fillWidth: true
                     Layout.fillHeight: false
-                    color: ma.containsMouse ? "blue" : "black"
+                    color: helpDocMouseArea.containsMouse ? "#D94D25" : "black"
 
                     MouseArea {
-                        id: ma
+                        id: helpDocMouseArea
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor

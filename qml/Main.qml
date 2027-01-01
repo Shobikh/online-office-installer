@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Dialogs
+import "components"
 
 Window {
     width: 1440
@@ -22,6 +23,11 @@ Window {
     }
 
     MessageDialog { id: messageDialog; buttons: MessageDialog.Ok }
+
+    HelpDialog {
+        id: helpDialog
+        appVersion: "v0.1.0"
+    }
 
     Connections {
         target: backend
@@ -49,6 +55,7 @@ Window {
 
         sidebar.pcName: backend.pcName
         sidebar.osName: backend.osName
+        sidebar.helpDocMouseArea.onClicked: helpDialog.open()
 
         installerForm.productModel: backend.productModel
         installerForm.languageModel: backend.languageModel

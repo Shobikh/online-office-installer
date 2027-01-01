@@ -41,7 +41,7 @@ jobs:
           uv run pyinstaller --noconfirm --onefile ${{ matrix.windowed }} --uac-admin
           --name ${{ matrix.exe }}
           --paths src
-          --add-data "qml;qml" --add-data "data;data" --add-data "resources;resources"
+          --add-data "qml;qml" --add-data "data;data" --add-data "resources;resources" --add-data "THIRD_PARTY_LICENSES.txt;."
           src/main.py
 
       - name: Checksum
