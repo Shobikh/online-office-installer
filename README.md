@@ -2,8 +2,8 @@
 
 <p align="center">
     <img src="docs/images/main-window.png" alt="Main Window" width=1000>
-    <img src="docs/images/main-window-2.png" alt="Main Window 2" width=500>
-    <img src="docs/images/help-n-doc.png" alt="Help Doc Page" width=500>
+    <img src="docs/images/main-window-2.png" alt="Main Window 2" width=1000>
+    <img src="docs/images/help-n-doc.png" alt="Help Doc Page" width=1000>
 </p>
 
 <p align="center">
