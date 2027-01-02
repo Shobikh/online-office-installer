@@ -22,7 +22,6 @@ import sysinfo
 from paths import resource_root
 from xml_builder import build_configuration
 
-
 class ProductModel(QAbstractListModel):
 
     NameRole = Qt.UserRole + 1
@@ -93,7 +92,6 @@ class ProductModel(QAbstractListModel):
     def excludedApps(self):
         return [i["value"] for i in self._items if i["available"] and not i["selected"]]
 
-
 class LanguageModel(QAbstractListModel):
 
     NameRole = Qt.UserRole + 1
@@ -142,7 +140,6 @@ class LanguageModel(QAbstractListModel):
             self.dataChanged.emit(
                 self.index(0), self.index(len(self._items) - 1), [self.SelectedRole]
             )
-
 
 class Backend(QObject):
     channelsChanged = Signal()
@@ -328,3 +325,7 @@ class Backend(QObject):
                 """
             except (KeyError, OSError):
                 return f"(File {name} not found)"
+
+    @Property(str, constant=True)
+    def appVersion(self):
+        return f"0.1.1"

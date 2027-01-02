@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Dialogs
+import QtQuick.Controls
 import "components"
 
 Window {
@@ -26,7 +27,31 @@ Window {
 
     HelpDialog {
         id: helpDialog
-        appVersion: "v0.1.0"
+        appVersion: backend.appVersion
+    }
+    
+    Dialog {
+        id: installDialog
+        anchors.centerIn: parent
+        modal: true
+        title: "CAUTION"
+        Label {
+            text: "Apps that are not selected will not be installed,\nand will be removed if they are already on this PC"
+            anchors.leftMargin: 5
+            anchors.rightMargin: 5
+        }
+        standardButtons: Dialog.Ok | Dialog.Cancel
+
+        onAccepted: { backend.startInstall(
+            mainView.installerForm.versionComboBox.currentValue,
+            mainView.installerForm.architectureComboBox.currentValue,
+            mainView.installerForm.installationComboBox.currentValue
+        ); console.log("accepted") }
+
+        onRejected: { 
+            console.log("Rejected")
+            installDialog.close()
+        }
     }
 
     Connections {
@@ -55,6 +80,7 @@ Window {
 
         sidebar.pcName: backend.pcName
         sidebar.osName: backend.osName
+        sidebar.appVersion: backend.appVersion
         sidebar.helpDocMouseArea.onClicked: helpDialog.open()
 
         installerForm.productModel: backend.productModel
@@ -76,10 +102,6 @@ Window {
         }
 
         installerForm.installButton.enabled: !backend.isInstalling
-        installerForm.installButton.onClicked: backend.startInstall(
-            installerForm.versionComboBox.currentValue,
-            installerForm.architectureComboBox.currentValue,
-            installerForm.installationComboBox.currentValue
-        )
+        installerForm.installButton.onClicked: installDialog.open()
     }
 }

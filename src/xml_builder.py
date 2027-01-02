@@ -3,9 +3,7 @@ import xml.etree.ElementTree as ET
 
 def build_configuration(product_id, architecture, channel, excluded_apps, languages, log_dir=None):
     if not languages:
-        raise ValueError("Pilih minimal satu bahasa.")
-    if not (product_id and architecture and channel):
-        raise ValueError("Versi, arsitektur, dan channel harus dipilih.")
+        raise ValueError("Select at least one language!")
 
     config = ET.Element("Configuration")
     add = ET.SubElement(
