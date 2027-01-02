@@ -159,8 +159,7 @@ uv run pyinstaller --noconfirm --onefile --windowed --uac-admin `
 The result is at `dist\OfficeOnlineInstaller.exe`. To see startup errors, build without `--windowed`.
 
 ---
-## Project structure
----
+## Project Structure
 ```text
 .  
 ├── data  
