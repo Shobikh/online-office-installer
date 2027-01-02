@@ -11,8 +11,6 @@
 3. Tick at least one language.
 4. Click **Install Office**.
 
-The app downloads Microsoft's setup.exe, checks its digital signature, and starts the installation.
-
 #### Important if Office is already installed
 
 - Apps you leave unchecked are **removed**. Keep checked every app you want to keep.

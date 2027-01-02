@@ -9,6 +9,7 @@ Rectangle {
     property alias helpDocMouseArea: helpDocMouseArea
     property string pcName: "PC NAME"
     property string osName: "OS VERSION"
+    property string appVersion: "App Version"
 
     width: 242
     height: 956
@@ -212,7 +213,7 @@ Rectangle {
             Layout.fillHeight: false
 
             Text {
-                text: ("Version 0.1.0")
+                text: "Version " + root.appVersion
                 font.pixelSize: 12
             }
         }
